@@ -1,0 +1,16 @@
+@model MemberRegistration
+@{ var editing = Model.MemberID > 0; ViewData["Title"] = editing ? "Edit record" : "Add record"; }
+<div class="page-heading"><div><p class="eyebrow">MEMBERS</p><h1>@ViewData["Title"]</h1></div><a class="button secondary" asp-action="Index">Back to list</a></div>
+<section class="panel narrow"><form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(editing ? Model.MemberID : (int?)null)" method="post">
+<input asp-for="MemberID" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div>
+<div class="form-grid"><div class="field"><label asp-for="FullName"></label><input asp-for="FullName" /><span asp-validation-for="FullName"></span></div>
+<div class="field"><label asp-for="RegistrationID"></label><input asp-for="RegistrationID" /><span asp-validation-for="RegistrationID"></span></div>
+<div class="field"><label asp-for="CNIC"></label><input asp-for="CNIC" /><span asp-validation-for="CNIC"></span></div>
+<div class="field"><label asp-for="DOB"></label><input asp-for="DOB" type="date" /><span asp-validation-for="DOB"></span></div>
+<div class="field"><label asp-for="Email"></label><input asp-for="Email" type="email" /><span asp-validation-for="Email"></span></div>
+<div class="field"><label asp-for="Phone"></label><input asp-for="Phone" /><span asp-validation-for="Phone"></span></div>
+<div class="field"><label asp-for="MembershipType"></label><select asp-for="MembershipType" asp-items="Html.GetEnumSelectList<MembershipKind>()"></select><span asp-validation-for="MembershipType"></span></div>
+<div class="field"><label asp-for="MemberStatus"></label><select asp-for="MemberStatus" asp-items="Html.GetEnumSelectList<MemberState>()"></select><span asp-validation-for="MemberStatus"></span></div>
+<div class="field"><label asp-for="Address"></label><textarea asp-for="Address" rows="3"></textarea><span asp-validation-for="Address"></span></div></div>
+<div class="form-actions"><button class="button" type="submit">Save record</button><a class="button secondary" asp-action="Index">Cancel</a></div>
+</form></section>

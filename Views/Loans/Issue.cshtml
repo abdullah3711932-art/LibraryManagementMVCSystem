@@ -1,0 +1,19 @@
+@model IssueForm
+@{ ViewData["Title"] = "Issue a book"; }
+<div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h1>Issue a book</h1></div></div>
+<section class="panel narrow"><p class="muted">Choose an active member and a book with an available copy. The selected fine rate is saved with this loan.</p>
+<form asp-action="Issue" method="post"><div asp-validation-summary="All" class="validation-summary"></div><div class="form-grid">
+<div class="field"><label asp-for="MemberID"></label><select asp-for="MemberID" asp-items="ViewBag.Members"><option value="">Choose an option</option></select><span asp-validation-for="MemberID"></span></div>
+<div class="field"><label asp-for="BookID"></label><select asp-for="BookID" asp-items="ViewBag.Books"><option value="">Choose an option</option></select><span asp-validation-for="BookID"></span></div>
+        <div class="form-group">
+            <label asp-for="IssueDate">Issue Date</label>
+            <input asp-for="IssueDate"
+                   type="date"
+                   class="form-control"
+                   min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                   max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="IssueDate"
+                  class="text-danger"></span>
+        </div><div class="field"><label asp-for="DueDate"></label><input asp-for="DueDate" type="date" /><span asp-validation-for="DueDate"></span></div>
+<div class="field"><label asp-for="FinePolicyID"></label><select asp-for="FinePolicyID" asp-items="ViewBag.Policies"><option value="">Choose an option</option></select><span asp-validation-for="FinePolicyID"></span></div>
+</div><div class="form-actions"><button class="button" type="submit">Issue book</button><a class="button secondary" asp-action="Index">Cancel</a></div></form></section>

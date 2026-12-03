@@ -1,0 +1,10 @@
+@model Shelf
+@{ var editing = Model.ShelfID > 0; ViewData["Title"] = editing ? "Edit record" : "Add record"; }
+<div class="page-heading"><div><p class="eyebrow">SHELVES</p><h1>@ViewData["Title"]</h1></div><a class="button secondary" asp-action="Index">Back to list</a></div>
+<section class="panel narrow"><form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(editing ? Model.ShelfID : (int?)null)" method="post">
+<input asp-for="ShelfID" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div>
+<div class="form-grid"><div class="field"><label asp-for="BranchID"></label><select asp-for="BranchID" asp-items="ViewBag.Branches"><option value="">Choose an option</option></select><span asp-validation-for="BranchID"></span></div>
+<div class="field"><label asp-for="ShelfNumber"></label><input asp-for="ShelfNumber" /><span asp-validation-for="ShelfNumber"></span></div>
+<div class="field"><label asp-for="SectionName"></label><input asp-for="SectionName" /><span asp-validation-for="SectionName"></span></div></div>
+<div class="form-actions"><button class="button" type="submit">Save record</button><a class="button secondary" asp-action="Index">Cancel</a></div>
+</form></section>

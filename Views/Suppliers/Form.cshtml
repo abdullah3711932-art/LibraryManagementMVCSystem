@@ -1,0 +1,11 @@
+@model Supplier
+@{ var editing = Model.SupplierID > 0; ViewData["Title"] = editing ? "Edit record" : "Add record"; }
+<div class="page-heading"><div><p class="eyebrow">SUPPLIERS</p><h1>@ViewData["Title"]</h1></div><a class="button secondary" asp-action="Index">Back to list</a></div>
+<section class="panel narrow"><form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(editing ? Model.SupplierID : (int?)null)" method="post">
+<input asp-for="SupplierID" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div>
+<div class="form-grid"><div class="field"><label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name"></span></div>
+<div class="field"><label asp-for="ContactNo"></label><input asp-for="ContactNo" /><span asp-validation-for="ContactNo"></span></div>
+<div class="field"><label asp-for="CNIC"></label><input asp-for="CNIC" /><span asp-validation-for="CNIC"></span></div>
+<div class="field"><label asp-for="Address"></label><textarea asp-for="Address" rows="3"></textarea><span asp-validation-for="Address"></span></div></div>
+<div class="form-actions"><button class="button" type="submit">Save record</button><a class="button secondary" asp-action="Index">Cancel</a></div>
+</form></section>

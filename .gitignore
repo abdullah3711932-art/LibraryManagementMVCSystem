@@ -1,0 +1,58 @@
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+
+# Build files
+bin/
+obj/
+Debug/
+Release/
+publish/
+
+# Database
+Database/
+*.sql
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+*.bacpac
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.json
+!appsettings.Example.json
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+*.tmp
+
+# Private documentation
+START-HERE-URDU.md
+docs/MANUAL-TESTS.md
+docs/VALIDATION.md
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+*.rar
+*.7z

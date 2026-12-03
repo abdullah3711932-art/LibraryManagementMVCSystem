@@ -1,0 +1,8 @@
+@model PaginationViewModel
+<div class="pagination">
+    <span class="muted">@Model.Total record(s) · Page @Model.Page of @Model.Pages</span>
+    <div class="actions">
+    @if (Model.Page > 1) { <a class="button secondary small" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-q="@Model.Search" asp-route-filter="@Model.Filter">Previous</a> }
+    @if (Model.Page < Model.Pages) { <a class="button secondary small" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-q="@Model.Search" asp-route-filter="@Model.Filter">Next</a> }
+    </div>
+</div>

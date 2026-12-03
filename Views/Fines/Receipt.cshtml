@@ -1,0 +1,6 @@
+@model FinePayment
+@inject IConfiguration Config
+@{ ViewData["Title"] = "Payment receipt"; }
+<div class="page-heading no-print"><h1>Payment receipt</h1><div class="actions"><button type="button" class="button" data-print>Print receipt</button><a class="button secondary" asp-action="Pay" asp-route-id="@Model.FineID">Back to fine</a></div></div>
+<section class="panel narrow receipt"><p class="eyebrow">@Config["Library:Name"]</p><h1>Receipt #@Model.PaymentID</h1><p>@Model.PaymentDate.ToString("dd MMMM yyyy")</p><hr />
+<dl><dt>Member</dt><dd>@Model.Fine.Return.Issue.Member.FullName</dd><dt>Registration</dt><dd>@Model.Fine.Return.Issue.Member.RegistrationID</dd><dt>Book</dt><dd>@Model.Fine.Return.Issue.Book.BookTitle</dd><dt>Fine number</dt><dd>@Model.FineID</dd><dt>Method</dt><dd>@Model.PaymentMethod</dd><dt>Reference</dt><dd>@(Model.Reference ?? "—")</dd><dt>Amount received</dt><dd class="receipt-total">PKR @Model.Amount.ToString("N2")</dd></dl><p class="muted">Thank you. Keep this receipt for your records.</p></section>

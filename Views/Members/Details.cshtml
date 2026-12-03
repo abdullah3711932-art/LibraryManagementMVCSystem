@@ -1,0 +1,85 @@
+﻿@model LibraryManagementMvc.Models.MemberRegistration
+
+@{
+    ViewData["Title"] = "Member Details";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">MEMBER PROFILE</p>
+        <h1>Member Details</h1>
+        <p class="muted">Complete information about this library member.</p>
+    </div>
+
+    <a class="button secondary" asp-action="Index">Back to Members</a>
+</div>
+
+<section class="panel">
+    <h2>Personal Information</h2>
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>Member ID</label>
+            <p>M-@Model.MemberID</p>
+        </div>
+
+        <div class="field">
+            <label>Full Name</label>
+            <p>@Model.FullName</p>
+        </div>
+
+        <div class="field">
+            <label>Registration Number</label>
+            <p>@Model.RegistrationID</p>
+        </div>
+
+        <div class="field">
+            <label>CNIC</label>
+            <p>@(Model.CNIC ?? "Not provided")</p>
+        </div>
+
+        <div class="field">
+            <label>Date of Birth</label>
+            <p>@(Model.DOB?.ToString("dd MMM yyyy") ?? "Not provided")</p>
+        </div>
+
+        <div class="field">
+            <label>Email</label>
+            <p>@(Model.Email ?? "Not provided")</p>
+        </div>
+
+        <div class="field">
+            <label>Phone</label>
+            <p>@(Model.Phone ?? "Not provided")</p>
+        </div>
+
+        <div class="field">
+            <label>Membership Type</label>
+            <p>@Model.MembershipType</p>
+        </div>
+
+        <div class="field">
+            <label>Member Status</label>
+            <p>@Model.MemberStatus</p>
+        </div>
+
+        <div class="field">
+            <label>Address</label>
+            <p>@(Model.Address ?? "Not provided")</p>
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <a class="button"
+           asp-action="Edit"
+           asp-route-id="@Model.MemberID">
+            Edit Member
+        </a>
+
+        <a class="button secondary" asp-action="Index">
+            Back to Members
+        </a>
+    </div>
+</section>

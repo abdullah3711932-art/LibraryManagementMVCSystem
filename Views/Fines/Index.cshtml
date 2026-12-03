@@ -1,0 +1,12 @@
+@model PageResult<Fine>
+@{ ViewData["Title"] = "Fines & payments"; }
+<div class="page-heading"><div><p class="eyebrow">ACCOUNTS</p><h1>Fines & payments</h1><p class="muted">Fines are created when overdue books are returned.</p></div></div>
+<section class="panel"><form method="get" class="search-bar"><label class="sr-only" for="q">Search fines</label><input id="q" name="q" value="@Model.Search" placeholder="Member, registration number or book…" /><label class="sr-only" for="filter">Filter fines</label><select id="filter" name="filter"><option value="all" selected="@(Model.Filter == "all")">All fines</option><option value="unpaid" selected="@(Model.Filter == "unpaid")">Balance remaining</option><option value="paid" selected="@(Model.Filter == "paid")">Paid</option></select><button class="button secondary" type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Member / book</th><th>Late days</th><th>Fine (PKR)</th><th>Paid (PKR)</th><th>Balance (PKR)</th><th>Status / action</th></tr></thead><tbody>
+@foreach (var fine in Model.Items)
+{
+<tr><td><strong>@fine.Return.Issue.Member.FullName</strong><small>@fine.Return.Issue.Book.BookTitle · Fine #@fine.FineID</small></td><td>@fine.Return.DaysLate</td><td>@fine.FineAmount.ToString("N2")</td><td>@fine.PaidAmount.ToString("N2")</td><td><strong>@fine.Balance.ToString("N2")</strong></td><td><span class="badge @(fine.Balance == 0 ? "green" : "red")">@fine.FineStatus</span><small><a asp-action="Pay" asp-route-id="@fine.FineID">@(fine.Balance > 0 ? "Pay / view history" : "View payments")</a></small></td></tr>
+}
+@if (Model.Items.Count == 0) { <tr><td colspan="6" class="empty">No fines match this view.</td></tr> }
+</tbody></table></div>
+@await Html.PartialAsync("_Pager", new PaginationViewModel(Model.Page, Model.Pages, Model.Total, Model.Search, Model.Filter))</section>

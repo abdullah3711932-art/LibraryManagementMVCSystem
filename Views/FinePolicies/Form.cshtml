@@ -1,0 +1,10 @@
+@model FinePolicy
+@{ var editing = Model.FinePolicyID > 0; ViewData["Title"] = editing ? "Edit record" : "Add record"; }
+<div class="page-heading"><div><p class="eyebrow">FINE POLICIES</p><h1>@ViewData["Title"]</h1></div><a class="button secondary" asp-action="Index">Back to list</a></div>
+<section class="panel narrow"><form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(editing ? Model.FinePolicyID : (int?)null)" method="post">
+<input asp-for="FinePolicyID" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div>
+<div class="form-grid"><div class="field"><label asp-for="FinePolicyName"></label><input asp-for="FinePolicyName" /><span asp-validation-for="FinePolicyName"></span></div>
+<div class="field"><label asp-for="FinePerDay"></label><input asp-for="FinePerDay" step="0.01" /><span asp-validation-for="FinePerDay"></span></div>
+<div class="field check-field"><label><input asp-for="IsActive" /> @Html.DisplayNameFor(m => m.IsActive)</label><span asp-validation-for="IsActive"></span></div></div>
+<div class="form-actions"><button class="button" type="submit">Save record</button><a class="button secondary" asp-action="Index">Cancel</a></div>
+</form></section>

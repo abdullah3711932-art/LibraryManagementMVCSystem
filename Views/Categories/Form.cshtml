@@ -1,0 +1,9 @@
+@model BookCategory
+@{ var editing = Model.CategoryID > 0; ViewData["Title"] = editing ? "Edit record" : "Add record"; }
+<div class="page-heading"><div><p class="eyebrow">CATEGORIES</p><h1>@ViewData["Title"]</h1></div><a class="button secondary" asp-action="Index">Back to list</a></div>
+<section class="panel narrow"><form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(editing ? Model.CategoryID : (int?)null)" method="post">
+<input asp-for="CategoryID" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div>
+<div class="form-grid"><div class="field"><label asp-for="CategoryName"></label><input asp-for="CategoryName" /><span asp-validation-for="CategoryName"></span></div>
+<div class="field check-field"><label><input asp-for="IsActive" /> @Html.DisplayNameFor(m => m.IsActive)</label><span asp-validation-for="IsActive"></span></div></div>
+<div class="form-actions"><button class="button" type="submit">Save record</button><a class="button secondary" asp-action="Index">Cancel</a></div>
+</form></section>

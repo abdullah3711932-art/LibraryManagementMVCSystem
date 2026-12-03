@@ -1,0 +1,7 @@
+@model RenewForm
+@inject LibraryClock Clock
+@{ ViewData["Title"] = "Renew book"; var loan = (IssueBook)ViewBag.Issue; }
+<div class="page-heading"><div><p class="eyebrow">LOAN #@loan.IssueID</p><h1>Renew book</h1></div></div>
+<section class="panel narrow"><h2>@loan.Book.BookTitle</h2><p>@loan.Member.FullName · @loan.Member.RegistrationID</p><p class="muted">Issued: @loan.IssueDate.ToString("dd MMM yyyy") · Due: @loan.DueDate.ToString("dd MMM yyyy")</p>
+<p class="muted">Renewal is available before a loan becomes overdue.</p>
+<form asp-action="Renew" asp-route-id="@Model.IssueID" method="post"><input asp-for="IssueID" type="hidden" /><input asp-for="RowVersion" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div><div class="field"><label asp-for="DueDate"></label><input asp-for="DueDate" type="date" /><span asp-validation-for="DueDate"></span></div><div class="form-actions"><button class="button" type="submit">Confirm renew</button><a class="button secondary" asp-action="Index">Cancel</a></div></form></section>

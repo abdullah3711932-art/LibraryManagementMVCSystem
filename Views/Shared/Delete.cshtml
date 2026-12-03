@@ -1,0 +1,11 @@
+@model DeleteViewModel
+@{ ViewData["Title"] = "Delete record"; }
+<div class="page-heading"><div><p class="eyebrow">@Model.Module</p><h1>Delete this record?</h1></div></div>
+<section class="panel narrow">
+    <h2>@Model.Name</h2>
+    <p>Deletion is allowed only when no other records depend on this item.</p>
+    <form asp-action="Delete" asp-route-id="@Model.ID" method="post" class="actions">
+        <button class="button danger" type="submit">Delete record</button>
+        <a class="button secondary" asp-action="Index">Cancel</a>
+    </form>
+</section>

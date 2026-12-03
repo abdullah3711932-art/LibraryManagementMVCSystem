@@ -1,0 +1,12 @@
+@model PurchaseForm
+@{ ViewData["Title"] = "Record purchase"; }
+<div class="page-heading"><div><p class="eyebrow">ACQUISITIONS</p><h1>Record a purchase</h1></div></div>
+<section class="panel narrow"><div class="notice info">The quantity below will be added to both total and available copies. Record only newly received stock.</div>
+<form asp-action="Create" method="post"><input asp-for="SubmissionToken" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div><div class="form-grid">
+<div class="field"><label asp-for="SupplierID"></label><select asp-for="SupplierID" asp-items="ViewBag.Suppliers"><option value="">Choose an option</option></select><span asp-validation-for="SupplierID"></span></div>
+<div class="field"><label asp-for="BookID"></label><select asp-for="BookID" asp-items="ViewBag.Books"><option value="">Choose an option</option></select><span asp-validation-for="BookID"></span></div>
+<div class="field"><label asp-for="PurchaseDate"></label><input asp-for="PurchaseDate" type="date" /><span asp-validation-for="PurchaseDate"></span></div>
+<div class="field"><label asp-for="Quantity"></label><input asp-for="Quantity" type="number" /><span asp-validation-for="Quantity"></span></div>
+<div class="field"><label asp-for="TotalCost"></label><input asp-for="TotalCost" step="0.01" /><span asp-validation-for="TotalCost"></span></div>
+<div class="field"><label asp-for="Notes"></label><textarea asp-for="Notes" rows="3"></textarea><span asp-validation-for="Notes"></span></div>
+</div><div class="form-actions"><button class="button" type="submit">Record purchase</button><a class="button secondary" asp-action="Index">Cancel</a></div></form></section>

@@ -1,0 +1,10 @@
+@model SetupForm
+@{ ViewData["Title"] = "Your library starts here."; }
+<section class="auth-card"><div class="auth-brand">ABDULLAH / LIBRARY</div><h1>Your library starts here.</h1><p class="muted">Create your librarian account. Use 10+ characters, uppercase, lowercase, a number and a symbol.</p>
+<form asp-action="Setup" method="post"><div asp-validation-summary="All" class="validation-summary"></div>
+<div class="field"><label asp-for="UserName"></label><input asp-for="UserName" /><span asp-validation-for="UserName"></span></div>
+<div class="field"><label asp-for="Email"></label><input asp-for="Email" type="email" /><span asp-validation-for="Email"></span></div>
+<div class="field"><label asp-for="Password"></label><input asp-for="Password" type="password" /><span asp-validation-for="Password"></span></div>
+<div class="field"><label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" type="password" /><span asp-validation-for="ConfirmPassword"></span></div>
+<button class="button full" type="submit">Create account</button>
+</form></section>

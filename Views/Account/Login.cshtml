@@ -1,0 +1,10 @@
+@model LoginForm
+@{ ViewData["Title"] = "Welcome back."; }
+<section class="auth-card"><div class="auth-brand">ABDULLAH / LIBRARY</div><h1>Welcome back.</h1><p class="muted">Sign in to manage your library.</p>
+<form asp-action="Login" method="post"><div asp-validation-summary="All" class="validation-summary"></div>
+<input asp-for="ReturnUrl" type="hidden" />
+<div class="field"><label asp-for="UserName"></label><input asp-for="UserName" /><span asp-validation-for="UserName"></span></div>
+<div class="field"><label asp-for="Password"></label><input asp-for="Password" type="password" /><span asp-validation-for="Password"></span></div>
+<div class="field check-field"><label><input asp-for="RememberMe" /> @Html.DisplayNameFor(m => m.RememberMe)</label><span asp-validation-for="RememberMe"></span></div>
+<button class="button full" type="submit">Sign in</button>
+</form></section>

@@ -1,0 +1,12 @@
+@model PageResult<Book>
+@{ ViewData["Title"] = "Books"; }
+<div class="page-heading"><div><p class="eyebrow">THE COLLECTION</p><h1>Books</h1><p class="muted">Every title, every copy, in one place.</p></div><a class="button" asp-action="Create">+ Add a book</a></div>
+<section class="panel"><form method="get" class="search-bar"><label class="sr-only" for="q">Search books</label><input id="q" name="q" value="@Model.Search" placeholder="Search title, author or ISBN…" /><label class="sr-only" for="filter">Filter</label><select id="filter" name="filter"><option value="">All books</option><option value="available" selected="@(Model.Filter == "available")">Available</option><option value="issued" selected="@(Model.Filter == "issued")">Has copies on loan</option></select><button class="button secondary" type="submit">Search</button><a asp-action="Index">Clear</a></form>
+<div class="table-wrap"><table><thead><tr><th>Title / author</th><th>Category / language</th><th>Location</th><th>Copies</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+@foreach (var book in Model.Items)
+{
+    <tr><td><strong>@book.BookTitle</strong><small>@book.AuthorName · @book.PublicationYear</small><small>@book.ISBN</small></td><td>@book.Subcategory.Category.CategoryName<small>@book.Subcategory.SubcategoryName · @book.Language.LanguageName</small></td><td>@book.Branch.BranchName<small>Shelf: @(book.Shelf?.ShelfNumber ?? "—")</small></td><td><strong>@book.AvailableCopies / @book.TotalCopies</strong><small>available / total</small></td><td><span class="badge @(book.IsActive && book.AvailableCopies > 0 ? "green" : "blue")">@book.BookStatus</span></td><td class="row-actions"><a asp-action="Edit" asp-route-id="@book.BookID">Edit</a><a class="danger-text" asp-action="Delete" asp-route-id="@book.BookID">Delete</a></td></tr>
+}
+@if (Model.Items.Count == 0) { <tr><td colspan="6" class="empty">No books found. Add your first title to get started.</td></tr> }
+</tbody></table></div>
+@await Html.PartialAsync("_Pager", new PaginationViewModel(Model.Page, Model.Pages, Model.Total, Model.Search, Model.Filter))</section>

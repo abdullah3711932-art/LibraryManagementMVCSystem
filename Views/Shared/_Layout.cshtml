@@ -1,0 +1,58 @@
+@inject IConfiguration Config
+@inject LibraryClock Clock
+@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    var loggedIn = User.Identity?.IsAuthenticated == true;
+    var links = new[] {
+        ("Home", "Overview"), ("Books", "Books"), ("Members", "Members"),
+        ("Loans", "Issue & return"), ("Fines", "Fines & payments"), ("Purchases", "Purchases"),
+        ("Suppliers", "Suppliers"), ("Branches", "Branches"), ("Shelves", "Shelves"),
+        ("Languages", "Languages"), ("Categories", "Categories"),
+        ("Subcategories", "Subcategories"), ("FinePolicies", "Fine policies")
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · @Config["Library:Name"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(loggedIn ? "app-shell" : "auth-shell")">
+<a class="skip-link" href="#main">Skip to content</a>
+@if (loggedIn)
+{
+    <aside class="sidebar" id="sidebar">
+            <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">𝔸</span><span>LIBRARY MANAGEMENT<span class="brand-sub"></span></span></a>
+        <span class="nav-caption"></span>
+        <nav aria-label="Main navigation">
+        @foreach (var item in links)
+        {
+            <a asp-controller="@item.Item1" asp-action="Index" class="@(current == item.Item1 ? "nav-link active" : "nav-link")" aria-current="@(current == item.Item1 ? "page" : null)"><span class="nav-dot"></span>@item.Item2</a>
+        }
+        </nav>
+        <div class="sidebar-footer">A place for every story.<br /><small>C# · ASP.NET Core MVC</small></div>
+    </aside>
+}
+<div class="workspace">
+@if (loggedIn)
+{
+    <header class="topbar">
+        <button type="button" class="button secondary mobile-menu" id="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+        <span class="topbar-title">@Config["Library:Name"]</span>
+        <div class="user-actions"><span class="muted date">@Clock.Today.ToString("dd MMM yyyy")</span><a asp-controller="Account" asp-action="ChangePassword">@User.Identity?.Name</a>
+            <form asp-controller="Account" asp-action="Logout" method="post"><button class="text-button" type="submit">Sign out</button></form>
+        </div>
+    </header>
+}
+<main id="main" class="@(loggedIn ? "content" : "auth-content")">
+    @if (TempData["Success"] is string success) { <div class="notice success" role="status">@success</div> }
+    @if (TempData["Error"] is string error) { <div class="notice error" role="alert">@error</div> }
+    @RenderBody()
+</main>
+</div>
+<script src="~/js/site.js" asp-append-version="true" defer></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

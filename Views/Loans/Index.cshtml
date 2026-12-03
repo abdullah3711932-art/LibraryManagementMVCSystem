@@ -1,0 +1,13 @@
+@model PageResult<IssueBook>
+@inject LibraryClock Clock
+@{ ViewData["Title"] = "Issue & return"; }
+<div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h1>Issue & return</h1></div><a class="button" asp-action="Issue">+ Issue a book</a></div>
+<section class="panel"><form method="get" class="search-bar"><label class="sr-only" for="q">Search loans</label><input id="q" name="q" value="@Model.Search" placeholder="Book, member or registration number…" /><label class="sr-only" for="filter">Filter loans</label><select id="filter" name="filter"><option value="all" selected="@(Model.Filter == "all")">All loans</option><option value="active" selected="@(Model.Filter == "active")">Active loans</option><option value="overdue" selected="@(Model.Filter == "overdue")">Overdue</option><option value="returned" selected="@(Model.Filter == "returned")">Returned</option></select><button class="button secondary" type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Loan / book</th><th>Member</th><th>Issued / due</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+@foreach (var loan in Model.Items)
+{
+<tr><td><strong>@loan.Book.BookTitle</strong><small>#@loan.IssueID · PKR @loan.FinePerDay.ToString("N2") / late day</small></td><td>@loan.Member.FullName<small>@loan.Member.RegistrationID</small></td><td>@loan.IssueDate.ToString("dd MMM yyyy")<small>Due: @loan.DueDate.ToString("dd MMM yyyy")</small></td><td><span class="badge @(loan.IsReturned ? "green" : loan.DueDate < Clock.Today ? "red" : "blue")">@(loan.IsReturned ? "Returned" : loan.DueDate < Clock.Today ? "Overdue" : "On loan")</span>@if (loan.Return is not null) { <small>@loan.Return.ReturnDate.ToString("dd MMM yyyy") · Fine: PKR @loan.Return.FineAmount.ToString("N2")</small> }</td><td class="row-actions">@if (!loan.IsReturned) { <a asp-action="Return" asp-route-id="@loan.IssueID">Return</a>@if (loan.DueDate >= Clock.Today) { <a asp-action="Renew" asp-route-id="@loan.IssueID">Renew</a> } }</td></tr>
+}
+@if (Model.Items.Count == 0) { <tr><td colspan="5" class="empty">No loans match this view.</td></tr> }
+</tbody></table></div>
+@await Html.PartialAsync("_Pager", new PaginationViewModel(Model.Page, Model.Pages, Model.Total, Model.Search, Model.Filter))</section>

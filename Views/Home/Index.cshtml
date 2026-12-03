@@ -1,0 +1,27 @@
+@model DashboardViewModel
+@inject LibraryClock Clock
+@{ ViewData["Title"] = "Overview"; }
+<div class="page-heading"><div><p class="eyebrow"></p><h1>Library Management System.</h1><p class="muted">.</p></div><a class="button" asp-controller="Loans" asp-action="Issue">+ Issue a book</a></div>
+<section class="stats-grid" aria-label="Library statistics">
+    <a class="stat-card" asp-controller="Books" asp-action="Index"><span>Book titles</span><strong>@Model.Titles</strong><small>@Model.TotalCopies physical copies</small></a>
+    <a class="stat-card" asp-controller="Books" asp-action="Index" asp-route-filter="available"><span>Available copies</span><strong>@Model.AvailableCopies</strong><small>In active book records</small></a>
+    <a class="stat-card" asp-controller="Loans" asp-action="Index"><span>Books on loan</span><strong>@Model.ActiveLoans</strong><small>Awaiting return</small></a>
+    <a class="stat-card @(Model.OverdueLoans > 0 ? "attention" : "")" asp-controller="Loans" asp-action="Index" asp-route-filter="overdue"><span>Overdue loans</span><strong>@Model.OverdueLoans</strong><small>Follow up with members</small></a>
+</section>
+<section class="summary-strip">
+    <div><span>Active members</span><strong>@Model.ActiveMembers</strong></div>
+    <div><span>Unpaid fines</span><strong>PKR @Model.OutstandingFines.ToString("N2")</strong></div>
+    <div><span>Fines collected</span><strong>PKR @Model.CollectedFines.ToString("N2")</strong></div>
+    <div><span>Purchase spending</span><strong>PKR @Model.PurchaseCost.ToString("N2")</strong></div>
+</section>
+<section class="panel">
+    <div class="panel-heading"><h2>Recent circulation</h2><a asp-controller="Loans" asp-action="Index" asp-route-filter="all">View all Issued Books →</a></div>
+    <div class="table-wrap"><table><thead><tr><th>Book</th><th>Member</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    @foreach (var loan in Model.RecentLoans)
+    {
+        <tr><td><strong>@loan.Book.BookTitle</strong><small>Loan #@loan.IssueID</small></td><td>@loan.Member.FullName</td><td>@loan.DueDate.ToString("dd MMM yyyy")</td><td><span class="badge @(loan.IsReturned ? "green" : loan.DueDate < Clock.Today ? "red" : "blue")">@(loan.IsReturned ? "Returned" : loan.DueDate < Clock.Today ? "Not returned" : "Issued")</span></td><td>@if (!loan.IsReturned) { <a asp-controller="Loans" asp-action="Return" asp-route-id="@loan.IssueID">Return book</a> }</td></tr>
+    }
+    @if (Model.RecentLoans.Count == 0) { <tr><td colspan="5" class="empty">Your first chapter starts here. Add a book and a member, then issue a loan.</td></tr> }
+    </tbody></table></div>
+</section>
+<div class="quick-links"><a asp-controller="Books" asp-action="Create">Add a book →</a><a asp-controller="Members" asp-action="Create">Register a member →</a><a asp-controller="Purchases" asp-action="Create">Record a purchase →</a></div>

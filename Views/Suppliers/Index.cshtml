@@ -1,0 +1,13 @@
+@model PageResult<Supplier>
+@{ ViewData["Title"] = "Suppliers"; }
+<div class="page-heading"><div><p class="eyebrow">LIBRARY RECORDS</p><h1>Suppliers</h1></div><a class="button" asp-action="Create">+ Add record</a></div>
+<section class="panel"><form method="get" class="search-bar"><label class="sr-only" for="q">Search suppliers</label><input id="q" name="q" value="@Model.Search" placeholder="Search suppliers…" /><button class="button secondary" type="submit">Search</button><a asp-action="Index">Clear</a></form>
+<div class="table-wrap"><table><thead><tr><th>Supplier</th><th>Contact</th><th>Address</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model.Items)
+{
+    <tr><td>@item.Name</td><td>@item.ContactNo</td><td>@item.Address</td><td class="row-actions"><a asp-action="Edit" asp-route-id="@item.SupplierID">Edit</a><a class="danger-text" asp-action="Delete" asp-route-id="@item.SupplierID">Delete</a></td></tr>
+}
+@if (Model.Items.Count == 0) { <tr><td colspan="4" class="empty">No records found. Add a record or change your search.</td></tr> }
+</tbody></table></div>
+@await Html.PartialAsync("_Pager", new PaginationViewModel(Model.Page, Model.Pages, Model.Total, Model.Search, Model.Filter))
+</section>

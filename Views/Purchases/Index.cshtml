@@ -1,0 +1,9 @@
+@model PageResult<Purchase>
+@{ ViewData["Title"] = "Purchases"; }
+<div class="page-heading"><div><p class="eyebrow">ACQUISITIONS</p><h1>Purchases</h1><p class="muted">Received stock and spending history.</p></div><a class="button" asp-action="Create">+ Record purchase</a></div>
+<section class="panel"><form method="get" class="search-bar"><label class="sr-only" for="q">Search purchases</label><input id="q" name="q" value="@Model.Search" placeholder="Search book or supplier…" /><button class="button secondary" type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Purchase</th><th>Supplier</th><th>Book</th><th>Copies added</th><th>Total (PKR)</th><th>Notes</th></tr></thead><tbody>
+@foreach (var p in Model.Items) { <tr><td>#@p.PurchaseID<small>@p.PurchaseDate.ToString("dd MMM yyyy")</small></td><td>@p.Supplier.Name</td><td>@p.Book.BookTitle</td><td>@p.Quantity</td><td>@p.TotalCost.ToString("N2")</td><td>@p.Notes</td></tr> }
+@if (Model.Items.Count == 0) { <tr><td colspan="6" class="empty">No purchases recorded yet.</td></tr> }
+</tbody></table></div>
+@await Html.PartialAsync("_Pager", new PaginationViewModel(Model.Page, Model.Pages, Model.Total, Model.Search, Model.Filter))</section>

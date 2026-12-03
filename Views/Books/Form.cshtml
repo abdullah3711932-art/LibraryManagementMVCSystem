@@ -1,0 +1,39 @@
+@model Book
+@{ var editing = Model.BookID > 0; ViewData["Title"] = editing ? "Edit book" : "Add a book"; }
+<div class="page-heading"><div><p class="eyebrow">THE COLLECTION</p><h1>@ViewData["Title"]</h1></div><a class="button secondary" asp-action="Index">Back to books</a></div>
+<section class="panel narrow"><form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@(editing ? Model.BookID : (int?)null)" method="post">
+<input asp-for="BookID" type="hidden" /><input type="hidden" name="version" value="@Convert.ToBase64String(Model.RowVersion)" />
+<div asp-validation-summary="All" class="validation-summary"></div><div class="form-grid">
+<div class="field"><label asp-for="BookTitle"></label><input asp-for="BookTitle" /><span asp-validation-for="BookTitle"></span></div>
+<div class="field"><label asp-for="AuthorName"></label><input asp-for="AuthorName" /><span asp-validation-for="AuthorName"></span></div>
+<div class="field"><label asp-for="ISBN"></label><input asp-for="ISBN" /><span asp-validation-for="ISBN"></span></div>
+<div class="field"><label asp-for="PublicationYear"></label><input asp-for="PublicationYear" type="number" /><span asp-validation-for="PublicationYear"></span></div>
+<div class="field"><label asp-for="LanguageID"></label><select asp-for="LanguageID" asp-items="ViewBag.Languages"><option value="">Choose an option</option></select><span asp-validation-for="LanguageID"></span></div>
+<div class="field"><label asp-for="SubcategoryID"></label><select asp-for="SubcategoryID" asp-items="ViewBag.Subcategories"><option value="">Choose an option</option></select><span asp-validation-for="SubcategoryID"></span></div>
+<div class="field"><label asp-for="BranchID"></label><select asp-for="BranchID" asp-items="ViewBag.Branches"><option value="">Choose an option</option></select><span asp-validation-for="BranchID"></span></div>
+<div class="field"><label asp-for="ShelfID"></label><select asp-for="ShelfID" asp-items="ViewBag.Shelves"><option value="">Choose an option</option></select><span asp-validation-for="ShelfID"></span></div>
+<div class="field"><label asp-for="TotalCopies"></label><input asp-for="TotalCopies" type="number" /><span asp-validation-for="TotalCopies"></span></div>
+<div class="field check-field"><label><input asp-for="IsActive" /> @Html.DisplayNameFor(m => m.IsActive)</label><span asp-validation-for="IsActive"></span></div>
+</div><p class="muted help">One book record represents a title in a branch. Total copies includes copies on loan. Purchases add copies automatically. Enter 0 for a new title if you will add its stock through Purchases.</p>
+<div class="form-actions"><button class="button" type="submit">Save book</button><a class="button secondary" asp-action="Index">Cancel</a></div>
+</form></section>
+@section Scripts {
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const branch = document.getElementById('BranchID');
+    const shelf = document.getElementById('ShelfID');
+    let pending;
+    branch.addEventListener('change', async () => {
+        if (pending) pending.abort();
+        pending = new AbortController();
+        shelf.replaceChildren(new Option('No shelf selected', ''));
+        if (!branch.value) return;
+        try {
+            const response = await fetch('@Url.Action("Shelves", "Books")?branchID=' + encodeURIComponent(branch.value), { signal: pending.signal });
+            if (!response.ok) throw new Error('Could not load shelves');
+            for (const item of await response.json()) shelf.add(new Option(item.text, item.value));
+        } catch (error) { if (error.name !== 'AbortError') shelf.add(new Option('Reload the page to load shelves', '')); }
+    });
+});
+</script>
+}

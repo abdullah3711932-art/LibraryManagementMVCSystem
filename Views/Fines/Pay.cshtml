@@ -1,0 +1,17 @@
+@model PaymentForm
+@{ var fine = (Fine)ViewBag.Fine; ViewData["Title"] = "Fine details"; }
+<div class="page-heading"><div><p class="eyebrow">FINE #@fine.FineID</p><h1>Fine details</h1></div><a class="button secondary" asp-action="Index">Back to fines</a></div>
+<section class="panel narrow"><h2>@fine.Return.Issue.Member.FullName</h2><p>@fine.Return.Issue.Book.BookTitle</p><div class="summary-strip"><div><span>Original fine</span><strong>PKR @fine.FineAmount.ToString("N2")</strong></div><div><span>Remaining balance</span><strong>PKR @fine.Balance.ToString("N2")</strong></div></div>
+@if (fine.Balance > 0)
+{
+<form asp-action="Pay" asp-route-id="@Model.FineID" method="post"><input asp-for="FineID" type="hidden" /><input asp-for="RowVersion" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div><div class="form-grid">
+<div class="field"><label asp-for="Amount"></label><input asp-for="Amount" step="0.01" /><span asp-validation-for="Amount"></span></div>
+<div class="field"><label asp-for="PaymentMethod"></label><select asp-for="PaymentMethod" asp-items="Html.GetEnumSelectList<PaymentMethod>()"></select><span asp-validation-for="PaymentMethod"></span></div>
+<div class="field"><label asp-for="Reference"></label><input asp-for="Reference" /><span asp-validation-for="Reference"></span></div>
+</div><div class="form-actions"><button class="button" type="submit">Record payment</button></div></form>
+}
+else { <div class="notice success">This fine has been paid in full.</div> }
+<h2 class="section-title">Payment history</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Method</th><th>Amount (PKR)</th><th>Receipt</th></tr></thead><tbody>
+@foreach (var p in fine.Payments.OrderByDescending(x => x.PaymentID)) { <tr><td>@p.PaymentDate.ToString("dd MMM yyyy")</td><td>@p.PaymentMethod</td><td>@p.Amount.ToString("N2")</td><td><a asp-action="Receipt" asp-route-id="@p.PaymentID">#@p.PaymentID</a></td></tr> }
+@if (fine.Payments.Count == 0) { <tr><td colspan="4" class="empty">No payments yet.</td></tr> }
+</tbody></table></div></section>

@@ -1,0 +1,7 @@
+@model ReturnForm
+@inject LibraryClock Clock
+@{ ViewData["Title"] = "Return book"; var loan = (IssueBook)ViewBag.Issue; }
+<div class="page-heading"><div><p class="eyebrow">LOAN #@loan.IssueID</p><h1>Return book</h1></div></div>
+<section class="panel narrow"><h2>@loan.Book.BookTitle</h2><p>@loan.Member.FullName · @loan.Member.RegistrationID</p><p class="muted">Issued: @loan.IssueDate.ToString("dd MMM yyyy") · Due: @loan.DueDate.ToString("dd MMM yyyy")</p>
+<div class="notice info">If returned today: @LoanRules.DaysLate(loan.DueDate, Clock.Today) late day(s) × PKR @loan.FinePerDay.ToString("N2") = <strong>PKR @LoanRules.FineAmount(loan.DueDate, Clock.Today, loan.FinePerDay).ToString("N2")</strong>.<br />The final fine uses the return date you submit.</div>
+<form asp-action="Return" asp-route-id="@Model.IssueID" method="post"><input asp-for="IssueID" type="hidden" /><div asp-validation-summary="All" class="validation-summary"></div><div class="field"><label asp-for="ReturnDate"></label><input asp-for="ReturnDate" type="date" /><span asp-validation-for="ReturnDate"></span></div><div class="form-actions"><button class="button" type="submit">Confirm return</button><a class="button secondary" asp-action="Index">Cancel</a></div></form></section>
